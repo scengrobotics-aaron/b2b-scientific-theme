@@ -1,0 +1,346 @@
+{{ 'section-contact-form.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<div class="color-{{ section.settings.color_scheme }} gradient">
+  <div class="page-width section-{{ section.id }}-padding">
+    <div class="standalone-quote">
+      {%- if section.settings.heading != blank -%}
+        <h1 class="standalone-quote__heading {{ section.settings.heading_size }}">
+          {{ section.settings.heading }}
+        </h1>
+      {%- endif -%}
+
+      {%- if section.settings.description != blank -%}
+        <div class="standalone-quote__description rte">
+          {{ section.settings.description }}
+        </div>
+      {%- endif -%}
+
+      <div class="standalone-quote__form-wrapper">
+        {% form 'contact', id: 'StandaloneQuoteForm' %}
+          {%- if form.posted_successfully? -%}
+            <div class="standalone-quote__success" role="status">
+              <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+              </svg>
+              <div>
+                <h2>Quote Request Submitted</h2>
+                <p>{{ settings.rfq_success_message }}</p>
+              </div>
+            </div>
+          {%- endif -%}
+
+          {%- if form.errors -%}
+            <div class="standalone-quote__errors" role="alert">
+              <p>{{ form.errors | default_errors }}</p>
+            </div>
+          {%- endif -%}
+
+          <input type="hidden" name="contact[subject]" value="General Quote Request">
+          <input type="hidden" name="contact[quote_type]" value="general">
+
+          <div class="standalone-quote__grid">
+            <div class="standalone-quote__section">
+              <h3 class="standalone-quote__section-title">Contact Information</h3>
+
+              <div class="standalone-quote__field-group">
+                <div class="standalone-quote__field">
+                  <label for="QuoteFormName">Full Name <span>*</span></label>
+                  <input type="text" id="QuoteFormName" name="contact[name]" required autocomplete="name" placeholder="John Smith">
+                </div>
+
+                <div class="standalone-quote__field">
+                  <label for="QuoteFormEmail">Email <span>*</span></label>
+                  <input type="email" id="QuoteFormEmail" name="contact[email]" required autocomplete="email" placeholder="your@company.com">
+                </div>
+
+                <div class="standalone-quote__field">
+                  <label for="QuoteFormCompany">Company Name</label>
+                  <input type="text" id="QuoteFormCompany" name="contact[company]" autocomplete="organization" placeholder="Company name">
+                </div>
+
+                <div class="standalone-quote__field">
+                  <label for="QuoteFormPhone">Phone</label>
+                  <input type="tel" id="QuoteFormPhone" name="contact[phone]" autocomplete="tel" placeholder="+1 (555) 000-0000">
+                </div>
+
+                <div class="standalone-quote__field">
+                  <label for="QuoteFormRole">Your Role / Title</label>
+                  <input type="text" id="QuoteFormRole" name="contact[role]" placeholder="e.g. Procurement Manager">
+                </div>
+              </div>
+            </div>
+
+            <div class="standalone-quote__section">
+              <h3 class="standalone-quote__section-title">Quote Details</h3>
+
+              <div class="standalone-quote__field-group">
+                <div class="standalone-quote__field">
+                  <label for="QuoteFormProducts">Products of Interest <span>*</span></label>
+                  <textarea id="QuoteFormProducts" name="contact[products_of_interest]" required rows="3" placeholder="Please list the products, part numbers, or categories you're interested in..."></textarea>
+                </div>
+
+                <div class="standalone-quote__field">
+                  <label for="QuoteFormQuantity">Estimated Quantity</label>
+                  <input type="text" id="QuoteFormQuantity" name="contact[quantity]" placeholder="e.g. 50 units, or 100-500 range">
+                </div>
+
+                <div class="standalone-quote__field">
+                  <label for="QuoteFormTimeline">Delivery Timeline</label>
+                  <select id="QuoteFormTimeline" name="contact[timeline]">
+                    <option value="">Select timeline</option>
+                    <option value="ASAP">ASAP</option>
+                    <option value="1-2 weeks">1-2 weeks</option>
+                    <option value="1 month">Within 1 month</option>
+                    <option value="2-3 months">2-3 months</option>
+                    <option value="Flexible">Flexible</option>
+                  </select>
+                </div>
+
+                <div class="standalone-quote__field">
+                  <label for="QuoteFormNotes">Additional Requirements / Notes</label>
+                  <textarea id="QuoteFormNotes" name="contact[notes]" rows="4" placeholder="Calibration requirements, certifications needed, custom configurations, shipping preferences..."></textarea>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="standalone-quote__actions">
+            <button type="submit" class="button button--primary standalone-quote__submit">
+              Submit Quote Request
+            </button>
+          </div>
+        {% endform %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .standalone-quote {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .standalone-quote__heading {
+    margin-bottom: 1rem;
+  }
+
+  .standalone-quote__description {
+    color: rgba(var(--color-foreground), 0.7);
+    margin-bottom: 3rem;
+    font-size: 1.5rem;
+    max-width: 700px;
+  }
+
+  .standalone-quote__form-wrapper {
+    background: rgba(var(--color-foreground), 0.02);
+    border: 1px solid rgba(var(--color-foreground), 0.08);
+    border-radius: 8px;
+    padding: 3rem;
+  }
+
+  .standalone-quote__grid {
+    display: grid;
+    gap: 3rem;
+  }
+
+  .standalone-quote__section-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin: 0 0 1.6rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 2px solid rgb(var(--color-button));
+    display: inline-block;
+  }
+
+  .standalone-quote__field-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.4rem;
+  }
+
+  .standalone-quote__field {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .standalone-quote__field:has(textarea) {
+    grid-column: 1 / -1;
+  }
+
+  .standalone-quote__field label {
+    font-size: 1.3rem;
+    font-weight: 500;
+    margin-bottom: 0.4rem;
+  }
+
+  .standalone-quote__field label span {
+    color: #e74c3c;
+  }
+
+  .standalone-quote__field input,
+  .standalone-quote__field select,
+  .standalone-quote__field textarea {
+    padding: 1rem 1.2rem;
+    font-size: 1.4rem;
+    border: 1px solid rgba(var(--color-foreground), 0.2);
+    border-radius: 4px;
+    background: rgb(var(--color-background));
+    color: rgb(var(--color-foreground));
+    font-family: inherit;
+    transition: border-color 0.2s ease;
+  }
+
+  .standalone-quote__field input:focus,
+  .standalone-quote__field select:focus,
+  .standalone-quote__field textarea:focus {
+    outline: none;
+    border-color: rgb(var(--color-button));
+    box-shadow: 0 0 0 2px rgba(var(--color-button), 0.15);
+  }
+
+  .standalone-quote__field textarea {
+    resize: vertical;
+    min-height: 100px;
+  }
+
+  .standalone-quote__field select {
+    appearance: auto;
+  }
+
+  .standalone-quote__actions {
+    margin-top: 2.4rem;
+    text-align: center;
+  }
+
+  .standalone-quote__submit {
+    min-width: 280px;
+    padding: 1.4rem 3rem;
+    font-size: 1.6rem;
+    font-weight: 600;
+  }
+
+  .standalone-quote__success {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.6rem;
+    padding: 2rem;
+    background: #d4edda;
+    border: 1px solid #c3e6cb;
+    border-radius: 8px;
+    color: #155724;
+    margin-bottom: 2rem;
+  }
+
+  .standalone-quote__success h2 {
+    margin: 0 0 0.4rem;
+    font-size: 1.6rem;
+  }
+
+  .standalone-quote__success p {
+    margin: 0;
+  }
+
+  .standalone-quote__success svg {
+    flex-shrink: 0;
+    color: #27ae60;
+  }
+
+  .standalone-quote__errors {
+    padding: 1.2rem 1.6rem;
+    background: #f8d7da;
+    border: 1px solid #f5c6cb;
+    border-radius: 6px;
+    color: #721c24;
+    margin-bottom: 1.6rem;
+  }
+
+  @media screen and (max-width: 749px) {
+    .standalone-quote__form-wrapper {
+      padding: 2rem 1.6rem;
+    }
+
+    .standalone-quote__field-group {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Quote Request Form",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Request a Quote"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "options": [
+        { "value": "h2", "label": "Small" },
+        { "value": "h1", "label": "Medium" },
+        { "value": "h0", "label": "Large" }
+      ],
+      "default": "h1",
+      "label": "Heading size"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description",
+      "default": "<p>Need a custom quote for bulk orders, special configurations, or volume pricing? Fill out the form below and our sales team will get back to you within 1-2 business days.</p>"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 52
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 52
+    }
+  ],
+  "presets": [
+    {
+      "name": "Quote Request Form"
+    }
+  ]
+}
+{% endschema %}

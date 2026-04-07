@@ -1,9 +1,9 @@
 [
   {
     "name": "theme_info",
-    "theme_name": "Dawn",
-    "theme_version": "15.4.1",
-    "theme_author": "Shopify",
+    "theme_name": "SciCommerce B2B",
+    "theme_version": "1.0.0",
+    "theme_author": "Custom",
     "theme_documentation_url": "https://help.shopify.com/manual/online-store/themes",
     "theme_support_url": "https://support.shopify.com/"
   },
@@ -1449,6 +1449,88 @@
         "id": "cart_color_scheme",
         "label": "t:sections.all.colors.label",
         "default": "scheme-1"
+      }
+    ]
+  },
+  {
+    "name": "B2B Quote Settings",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Request for Quote (RFQ)"
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_rfq",
+        "label": "Enable Request Quote buttons",
+        "default": true,
+        "info": "Show 'Request Quote' buttons on product and cart pages"
+      },
+      {
+        "type": "text",
+        "id": "rfq_button_label",
+        "label": "Quote button label",
+        "default": "Request a Quote"
+      },
+      {
+        "type": "text",
+        "id": "rfq_email",
+        "label": "Quote request recipient email",
+        "info": "Leave blank to use the store's default contact email"
+      },
+      {
+        "type": "textarea",
+        "id": "rfq_success_message",
+        "label": "Quote submission success message",
+        "default": "Thank you! Your quote request has been submitted. Our team will get back to you within 1-2 business days."
+      },
+      {
+        "type": "header",
+        "content": "Company Information"
+      },
+      {
+        "type": "text",
+        "id": "company_name",
+        "label": "Company name",
+        "default": "SciCommerce"
+      },
+      {
+        "type": "text",
+        "id": "company_phone",
+        "label": "Company phone number"
+      },
+      {
+        "type": "text",
+        "id": "company_email",
+        "label": "Company email"
+      },
+      {
+        "type": "header",
+        "content": "Trust & Credentials"
+      },
+      {
+        "type": "text",
+        "id": "trust_badge_1_text",
+        "label": "Trust badge 1 text",
+        "default": "ISO 9001 Certified"
+      },
+      {
+        "type": "text",
+        "id": "trust_badge_2_text",
+        "label": "Trust badge 2 text",
+        "default": "CE Compliant"
+      },
+      {
+        "type": "text",
+        "id": "trust_badge_3_text",
+        "label": "Trust badge 3 text",
+        "default": "Secure Payments"
+      },
+      {
+        "type": "text",
+        "id": "trust_badge_4_text",
+        "label": "Trust badge 4 text",
+        "default": "Expert Support"
       }
     ]
   }

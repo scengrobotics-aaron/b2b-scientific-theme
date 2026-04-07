@@ -1,0 +1,189 @@
+{%- comment -%}
+  Per-Product Request for Quote Modal
+  Captures product details and customer info, submits via Shopify contact form.
+
+  Required variables:
+    - product: The product object
+{%- endcomment -%}
+
+{%- assign rfq_enabled = settings.enable_rfq | default: true -%}
+{%- if rfq_enabled -%}
+  <quote-modal class="quote-modal" id="QuoteModal-{{ product.id }}">
+    <div class="quote-modal__overlay" data-quote-modal-close></div>
+    <div class="quote-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="QuoteModalTitle-{{ product.id }}">
+      <div class="quote-modal__header">
+        <h2 class="quote-modal__title" id="QuoteModalTitle-{{ product.id }}">
+          {{ settings.rfq_button_label | default: 'Request a Quote' }}
+        </h2>
+        <button type="button" class="quote-modal__close" data-quote-modal-close aria-label="Close">
+          {% render 'icon-close' %}
+        </button>
+      </div>
+
+      <div class="quote-modal__body">
+        {%- comment -%} Product summary {%- endcomment -%}
+        <div class="quote-modal__product-summary">
+          {%- if product.featured_image -%}
+            <img
+              src="{{ product.featured_image | image_url: width: 80 }}"
+              alt="{{ product.featured_image.alt | escape }}"
+              width="80"
+              height="80"
+              class="quote-modal__product-image"
+              loading="lazy"
+            >
+          {%- endif -%}
+          <div class="quote-modal__product-info">
+            <h3 class="quote-modal__product-title">{{ product.title }}</h3>
+            {%- if product.vendor != blank -%}
+              <p class="quote-modal__product-vendor">{{ product.vendor }}</p>
+            {%- endif -%}
+            <p class="quote-modal__product-sku" data-quote-sku>
+              {%- if product.selected_or_first_available_variant.sku != blank -%}
+                SKU: {{ product.selected_or_first_available_variant.sku }}
+              {%- endif -%}
+            </p>
+          </div>
+        </div>
+
+        {%- comment -%} Quote form using Shopify contact form {%- endcomment -%}
+        {% form 'contact', id: 'QuoteForm' %}
+          {%- if form.posted_successfully? -%}
+            <div class="quote-modal__success" role="status">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+              </svg>
+              <p>{{ settings.rfq_success_message }}</p>
+            </div>
+          {%- endif -%}
+
+          {%- if form.errors -%}
+            <div class="quote-modal__errors" role="alert">
+              <p>{{ form.errors | default_errors }}</p>
+            </div>
+          {%- endif -%}
+
+          {%- comment -%} Hidden fields for product data {%- endcomment -%}
+          <input type="hidden" name="contact[subject]" value="Quote Request: {{ product.title }}">
+          <input type="hidden" name="contact[product_title]" value="{{ product.title | escape }}">
+          <input type="hidden" name="contact[product_url]" value="{{ shop.url }}{{ product.url }}">
+          <input type="hidden" name="contact[product_id]" value="{{ product.id }}">
+          <input type="hidden" name="contact[quote_type]" value="product">
+          <input type="hidden" name="contact[variant]" data-quote-variant-field value="{{ product.selected_or_first_available_variant.title | escape }}">
+          <input type="hidden" name="contact[variant_sku]" data-quote-sku-field value="{{ product.selected_or_first_available_variant.sku | escape }}">
+          <input type="hidden" name="contact[unit_price]" data-quote-price-field value="{{ product.selected_or_first_available_variant.price | money }}">
+
+          <div class="quote-modal__form-grid">
+            {%- comment -%} Customer info {%- endcomment -%}
+            <div class="quote-modal__field">
+              <label for="QuoteEmail-{{ product.id }}" class="quote-modal__label">
+                Email <span aria-hidden="true">*</span>
+              </label>
+              <input
+                type="email"
+                id="QuoteEmail-{{ product.id }}"
+                name="contact[email]"
+                required
+                autocomplete="email"
+                class="quote-modal__input"
+                placeholder="your@company.com"
+              >
+            </div>
+
+            <div class="quote-modal__field">
+              <label for="QuoteName-{{ product.id }}" class="quote-modal__label">
+                Full Name <span aria-hidden="true">*</span>
+              </label>
+              <input
+                type="text"
+                id="QuoteName-{{ product.id }}"
+                name="contact[name]"
+                required
+                autocomplete="name"
+                class="quote-modal__input"
+                placeholder="John Smith"
+              >
+            </div>
+
+            <div class="quote-modal__field">
+              <label for="QuoteCompany-{{ product.id }}" class="quote-modal__label">Company</label>
+              <input
+                type="text"
+                id="QuoteCompany-{{ product.id }}"
+                name="contact[company]"
+                autocomplete="organization"
+                class="quote-modal__input"
+                placeholder="Company name"
+              >
+            </div>
+
+            <div class="quote-modal__field">
+              <label for="QuotePhone-{{ product.id }}" class="quote-modal__label">Phone</label>
+              <input
+                type="tel"
+                id="QuotePhone-{{ product.id }}"
+                name="contact[phone]"
+                autocomplete="tel"
+                class="quote-modal__input"
+                placeholder="+1 (555) 000-0000"
+              >
+            </div>
+
+            {%- comment -%} Quote details {%- endcomment -%}
+            <div class="quote-modal__field">
+              <label for="QuoteQuantity-{{ product.id }}" class="quote-modal__label">
+                Quantity Needed <span aria-hidden="true">*</span>
+              </label>
+              <input
+                type="number"
+                id="QuoteQuantity-{{ product.id }}"
+                name="contact[quantity]"
+                min="1"
+                required
+                class="quote-modal__input"
+                placeholder="Enter quantity"
+                value="1"
+              >
+            </div>
+
+            <div class="quote-modal__field">
+              <label for="QuoteTimeline-{{ product.id }}" class="quote-modal__label">Delivery Timeline</label>
+              <select
+                id="QuoteTimeline-{{ product.id }}"
+                name="contact[timeline]"
+                class="quote-modal__input quote-modal__select"
+              >
+                <option value="">Select timeline</option>
+                <option value="ASAP">ASAP</option>
+                <option value="1-2 weeks">1-2 weeks</option>
+                <option value="1 month">Within 1 month</option>
+                <option value="2-3 months">2-3 months</option>
+                <option value="Flexible">Flexible</option>
+              </select>
+            </div>
+
+            <div class="quote-modal__field quote-modal__field--full">
+              <label for="QuoteNotes-{{ product.id }}" class="quote-modal__label">
+                Special Requirements / Notes
+              </label>
+              <textarea
+                id="QuoteNotes-{{ product.id }}"
+                name="contact[notes]"
+                rows="3"
+                class="quote-modal__input quote-modal__textarea"
+                placeholder="Any specifications, bulk discount inquiries, or special requirements..."
+              ></textarea>
+            </div>
+          </div>
+
+          <div class="quote-modal__actions">
+            <button type="submit" class="quote-modal__submit button button--primary">
+              Submit Quote Request
+            </button>
+          </div>
+        {% endform %}
+      </div>
+    </div>
+  </quote-modal>
+{%- endif -%}

@@ -1,0 +1,191 @@
+{{ 'component-cart-quote.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'component-cart-quote.js' | asset_url }}" defer="defer"></script>
+
+{%- assign rfq_enabled = settings.enable_rfq | default: true -%}
+{%- if rfq_enabled -%}
+  <cart-quote-form class="cart-quote" id="CartQuoteForm">
+    {%- comment -%} Quote Request Overlay {%- endcomment -%}
+    <div class="cart-quote__overlay" data-cart-quote-close></div>
+
+    <div class="cart-quote__dialog" role="dialog" aria-modal="true" aria-labelledby="CartQuoteTitle">
+      <div class="cart-quote__header">
+        <h2 class="cart-quote__title" id="CartQuoteTitle">Request a Quote for Your Cart</h2>
+        <button type="button" class="cart-quote__close" data-cart-quote-close aria-label="Close">
+          {% render 'icon-close' %}
+        </button>
+      </div>
+
+      <div class="cart-quote__body">
+        {%- comment -%} Cart summary (read-only) {%- endcomment -%}
+        <div class="cart-quote__summary">
+          <h3 class="cart-quote__summary-title">Cart Items</h3>
+          {%- if cart.items.size > 0 -%}
+            <div class="cart-quote__items">
+              {%- for item in cart.items -%}
+                <div class="cart-quote__item">
+                  {%- if item.image -%}
+                    <img
+                      src="{{ item.image | image_url: width: 60 }}"
+                      alt="{{ item.image.alt | escape }}"
+                      width="60"
+                      height="60"
+                      class="cart-quote__item-image"
+                      loading="lazy"
+                    >
+                  {%- endif -%}
+                  <div class="cart-quote__item-info">
+                    <span class="cart-quote__item-title">{{ item.product.title }}</span>
+                    {%- if item.variant.title != 'Default Title' -%}
+                      <span class="cart-quote__item-variant">{{ item.variant.title }}</span>
+                    {%- endif -%}
+                    {%- if item.sku != blank -%}
+                      <span class="cart-quote__item-sku">SKU: {{ item.sku }}</span>
+                    {%- endif -%}
+                  </div>
+                  <div class="cart-quote__item-qty">x{{ item.quantity }}</div>
+                  <div class="cart-quote__item-price">{{ item.final_line_price | money }}</div>
+                </div>
+              {%- endfor -%}
+            </div>
+            <div class="cart-quote__total">
+              <span>Subtotal</span>
+              <span>{{ cart.total_price | money }}</span>
+            </div>
+          {%- else -%}
+            <p class="cart-quote__empty">Your cart is empty.</p>
+          {%- endif -%}
+        </div>
+
+        {%- comment -%} Quote form {%- endcomment -%}
+        {% form 'contact', id: 'CartQuoteContactForm' %}
+          {%- if form.posted_successfully? -%}
+            <div class="cart-quote__success" role="status">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+              </svg>
+              <p>{{ settings.rfq_success_message }}</p>
+            </div>
+          {%- endif -%}
+
+          {%- if form.errors -%}
+            <div class="cart-quote__errors" role="alert">
+              <p>{{ form.errors | default_errors }}</p>
+            </div>
+          {%- endif -%}
+
+          <input type="hidden" name="contact[subject]" value="Cart Quote Request">
+          <input type="hidden" name="contact[quote_type]" value="cart">
+          <input type="hidden" name="contact[cart_data]" id="CartQuoteData" value="">
+          <input type="hidden" name="contact[cart_total]" value="{{ cart.total_price | money }}">
+          <input type="hidden" name="contact[item_count]" value="{{ cart.item_count }}">
+
+          <h3 class="cart-quote__form-title">Your Information</h3>
+
+          <div class="cart-quote__form-grid">
+            <div class="cart-quote__field">
+              <label for="CartQuoteEmail" class="cart-quote__label">
+                Email <span aria-hidden="true">*</span>
+              </label>
+              <input
+                type="email"
+                id="CartQuoteEmail"
+                name="contact[email]"
+                required
+                autocomplete="email"
+                class="cart-quote__input"
+                placeholder="your@company.com"
+              >
+            </div>
+
+            <div class="cart-quote__field">
+              <label for="CartQuoteName" class="cart-quote__label">
+                Full Name <span aria-hidden="true">*</span>
+              </label>
+              <input
+                type="text"
+                id="CartQuoteName"
+                name="contact[name]"
+                required
+                autocomplete="name"
+                class="cart-quote__input"
+                placeholder="John Smith"
+              >
+            </div>
+
+            <div class="cart-quote__field">
+              <label for="CartQuoteCompany" class="cart-quote__label">Company</label>
+              <input
+                type="text"
+                id="CartQuoteCompany"
+                name="contact[company]"
+                autocomplete="organization"
+                class="cart-quote__input"
+                placeholder="Company name"
+              >
+            </div>
+
+            <div class="cart-quote__field">
+              <label for="CartQuotePhone" class="cart-quote__label">Phone</label>
+              <input
+                type="tel"
+                id="CartQuotePhone"
+                name="contact[phone]"
+                autocomplete="tel"
+                class="cart-quote__input"
+                placeholder="+1 (555) 000-0000"
+              >
+            </div>
+
+            <div class="cart-quote__field">
+              <label for="CartQuoteTimeline" class="cart-quote__label">Delivery Timeline</label>
+              <select id="CartQuoteTimeline" name="contact[timeline]" class="cart-quote__input cart-quote__select">
+                <option value="">Select timeline</option>
+                <option value="ASAP">ASAP</option>
+                <option value="1-2 weeks">1-2 weeks</option>
+                <option value="1 month">Within 1 month</option>
+                <option value="2-3 months">2-3 months</option>
+                <option value="Flexible">Flexible</option>
+              </select>
+            </div>
+
+            <div class="cart-quote__field">
+              <label class="cart-quote__label">
+                <input type="checkbox" name="contact[bulk_discount]" value="yes">
+                I'm interested in bulk discount pricing
+              </label>
+            </div>
+
+            <div class="cart-quote__field cart-quote__field--full">
+              <label for="CartQuoteNotes" class="cart-quote__label">Special Requirements / Notes</label>
+              <textarea
+                id="CartQuoteNotes"
+                name="contact[notes]"
+                rows="3"
+                class="cart-quote__input cart-quote__textarea"
+                placeholder="Any specifications, delivery requirements, or questions..."
+              ></textarea>
+            </div>
+          </div>
+
+          <div class="cart-quote__actions">
+            <button type="submit" class="cart-quote__submit button button--primary">
+              Submit Quote Request
+            </button>
+            <button type="button" class="cart-quote__cancel" data-cart-quote-close>
+              Cancel
+            </button>
+          </div>
+        {% endform %}
+      </div>
+    </div>
+  </cart-quote-form>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Cart Quote Form",
+  "class": "cart-quote-section",
+  "settings": []
+}
+{% endschema %}

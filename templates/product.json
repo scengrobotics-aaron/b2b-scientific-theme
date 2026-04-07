@@ -36,8 +36,11 @@
           "type": "buy_buttons",
           "settings": {
             "show_dynamic_checkout": true,
-            "show_gift_card_recipient": true
+            "show_gift_card_recipient": false
           }
+        },
+        "quote_button": {
+          "type": "quote_button"
         },
         "description": {
           "type": "description"
@@ -45,35 +48,8 @@
         "collapsible-row-0": {
           "type": "collapsible_tab",
           "settings": {
-            "heading": "Materials",
-            "icon": "leather",
-            "content": "",
-            "page": ""
-          }
-        },
-        "collapsible-row-1": {
-          "type": "collapsible_tab",
-          "settings": {
             "heading": "Shipping & Returns",
             "icon": "truck",
-            "content": "",
-            "page": ""
-          }
-        },
-        "collapsible-row-2": {
-          "type": "collapsible_tab",
-          "settings": {
-            "heading": "Dimensions",
-            "icon": "ruler",
-            "content": "",
-            "page": ""
-          }
-        },
-        "collapsible-row-3": {
-          "type": "collapsible_tab",
-          "settings": {
-            "heading": "Care Instructions",
-            "icon": "heart",
             "content": "",
             "page": ""
           }
@@ -93,11 +69,9 @@
         "variant_picker",
         "quantity_selector",
         "buy_buttons",
+        "quote_button",
         "description",
         "collapsible-row-0",
-        "collapsible-row-1",
-        "collapsible-row-2",
-        "collapsible-row-3",
         "share"
       ],
       "settings": {
@@ -105,101 +79,111 @@
         "gallery_layout": "stacked",
         "media_size": "large",
         "constrain_to_viewport": true,
-        "mobile_thumbnails": "hide",
+        "mobile_thumbnails": "show",
         "hide_variants": true,
         "enable_video_looping": false,
         "padding_top": 36,
         "padding_bottom": 12
       }
     },
-    "image-with-text": {
-      "type": "image-with-text",
+    "tech-specs": {
+      "type": "product-tech-specs",
       "blocks": {
-        "image-with-text-0": {
-          "type": "heading",
+        "group-general": {
+          "type": "group_header",
           "settings": {
-            "heading": "Image with text",
-            "heading_size": "h1"
+            "group_name": "General"
           }
         },
-        "image-with-text-1": {
-          "type": "text",
+        "spec-dimensions": {
+          "type": "spec_row",
           "settings": {
-            "text": "<p>Pair text with an image to focus on your chosen product, collection, or blog post. Add details on availability, style, or even provide a review.<\/p>",
-            "text_style": "body"
+            "spec_label": "Dimensions",
+            "spec_value": "200 x 150 x 100 mm"
+          }
+        },
+        "spec-weight": {
+          "type": "spec_row",
+          "settings": {
+            "spec_label": "Weight",
+            "spec_value": "2.5 kg"
+          }
+        },
+        "group-electrical": {
+          "type": "group_header",
+          "settings": {
+            "group_name": "Electrical"
+          }
+        },
+        "spec-power": {
+          "type": "spec_row",
+          "settings": {
+            "spec_label": "Power Supply",
+            "spec_value": "100-240V AC, 50/60Hz"
+          }
+        },
+        "spec-consumption": {
+          "type": "spec_row",
+          "settings": {
+            "spec_label": "Power Consumption",
+            "spec_value": "45W max"
           }
         }
       },
       "block_order": [
-        "image-with-text-0",
-        "image-with-text-1"
+        "group-general",
+        "spec-dimensions",
+        "spec-weight",
+        "group-electrical",
+        "spec-power",
+        "spec-consumption"
       ],
       "settings": {
-        "height": "small",
-        "desktop_image_width": "medium",
-        "layout": "text_first",
-        "desktop_content_position": "top",
-        "desktop_content_alignment": "left",
-        "content_layout": "no-overlap",
-        "color_scheme": "scheme-2",
-        "mobile_content_alignment": "left",
+        "heading": "Technical Specifications",
+        "heading_size": "h2",
         "padding_top": 36,
-        "padding_bottom": 36
+        "padding_bottom": 20
       }
     },
-    "multicolumn": {
-      "type": "multicolumn",
+    "documents": {
+      "type": "product-documents",
       "blocks": {
-        "column-0": {
-          "type": "column",
+        "doc-datasheet": {
+          "type": "document",
           "settings": {
-            "title": "Free Shipping",
-            "text": "<p>Pair text with an image to focus on your chosen product, collection, or blog post. Add details on availability, style, or even provide a review.<\/p>",
-            "link_label": "",
-            "link": ""
+            "document_title": "Product Datasheet",
+            "document_description": "PDF - Technical specifications and features"
           }
         },
-        "column-1": {
-          "type": "column",
+        "doc-manual": {
+          "type": "document",
           "settings": {
-            "title": "Hassle-Free Exchanges",
-            "text": "<p>Pair text with an image to focus on your chosen product, collection, or blog post. Add details on availability, style, or even provide a review.<\/p>",
-            "link_label": "",
-            "link": ""
+            "document_title": "User Manual",
+            "document_description": "PDF - Installation and operation guide"
           }
         }
       },
       "block_order": [
-        "column-0",
-        "column-1"
+        "doc-datasheet",
+        "doc-manual"
       ],
       "settings": {
-        "title": "",
-        "heading_size": "h1",
-        "image_width": "full",
-        "image_ratio": "adapt",
-        "columns_desktop": 2,
-        "column_alignment": "left",
-        "background_style": "none",
-        "button_label": "",
-        "button_link": "",
-        "swipe_on_mobile": false,
-        "color_scheme": "scheme-1",
-        "columns_mobile": "1",
-        "padding_top": 36,
+        "heading": "Documents & Downloads",
+        "heading_size": "h2",
+        "padding_top": 20,
         "padding_bottom": 36
       }
     },
     "related-products": {
       "type": "related-products",
       "settings": {
-        "heading": "You may also like",
+        "heading": "Related Products",
         "heading_size": "h2",
         "columns_desktop": 4,
         "color_scheme": "scheme-1",
         "image_ratio": "square",
         "show_secondary_image": true,
-        "show_vendor": false,
+        "show_vendor": true,
         "show_rating": false,
         "columns_mobile": "2",
         "padding_top": 36,
@@ -209,8 +193,8 @@
   },
   "order": [
     "main",
-    "image-with-text",
-    "multicolumn",
+    "tech-specs",
+    "documents",
     "related-products"
   ]
 }

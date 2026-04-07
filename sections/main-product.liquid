@@ -74,6 +74,7 @@
 
   {% assign variant_images = product.images | where: 'attached_to_variant?', true | map: 'src' %}
   <div class="page-width">
+    {% render 'breadcrumb' %}
     <div class="product product--{{ section.settings.media_size }} product--{{ section.settings.media_position }} product--{{ section.settings.gallery_layout }} product--mobile-{{ section.settings.mobile_thumbnails }} grid grid--1-col {% if product.media.size > 0 %}grid--2-col-tablet{% else %}product--no-media{% endif %}">
       <div class="grid__item product__media-wrapper">
         {% render 'product-media-gallery', variant_images: variant_images %}
@@ -485,6 +486,28 @@
                   section_id: section.id,
                   show_pickup_availability: true
                 -%}
+              {%- when 'quote_button' -%}
+                {%- assign rfq_enabled = settings.enable_rfq | default: true -%}
+                {%- if rfq_enabled -%}
+                  {{ 'component-quote-modal.css' | asset_url | stylesheet_tag }}
+                  <script src="{{ 'component-quote-modal.js' | asset_url }}" defer="defer"></script>
+                  <button
+                    type="button"
+                    class="quote-button"
+                    data-quote-trigger
+                    data-product-id="{{ product.id }}"
+                    {{ block.shopify_attributes }}
+                  >
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                      <polyline points="14 2 14 8 20 8"></polyline>
+                      <line x1="16" y1="13" x2="8" y2="13"></line>
+                      <line x1="16" y1="17" x2="8" y2="17"></line>
+                    </svg>
+                    {{ settings.rfq_button_label | default: 'Request a Quote' }}
+                  </button>
+                  {% render 'quote-modal', product: product %}
+                {%- endif -%}
               {%- when 'rating' -%}
                 {%- if product.metafields.reviews.rating.value != blank -%}
                   <div class="rating-wrapper">
@@ -927,6 +950,11 @@
           "info": "t:sections.main-product.blocks.buy_buttons.settings.show_gift_card_recipient.info"
         }
       ]
+    },
+    {
+      "type": "quote_button",
+      "name": "Request Quote Button",
+      "limit": 1
     },
     {
       "type": "description",

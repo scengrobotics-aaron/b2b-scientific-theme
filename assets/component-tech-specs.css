@@ -1,0 +1,106 @@
+/* Technical Specifications Styles */
+.tech-specs__heading {
+  margin-bottom: 2rem;
+}
+
+.tech-specs {
+  border: 1px solid rgba(var(--color-foreground), 0.1);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.tech-specs__group {
+  border-bottom: 1px solid rgba(var(--color-foreground), 0.08);
+}
+
+.tech-specs__group:last-child {
+  border-bottom: none;
+}
+
+.tech-specs__group-toggle {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.2rem 1.6rem;
+  background: rgba(var(--color-foreground), 0.03);
+  border: none;
+  cursor: pointer;
+  color: rgb(var(--color-foreground));
+  text-align: left;
+  transition: background 0.2s ease;
+}
+
+.tech-specs__group-toggle:hover {
+  background: rgba(var(--color-foreground), 0.06);
+}
+
+.tech-specs__group-title {
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.tech-specs__chevron {
+  transition: transform 0.3s ease;
+  flex-shrink: 0;
+}
+
+.tech-specs__group-toggle[aria-expanded="false"] .tech-specs__chevron {
+  transform: rotate(-90deg);
+}
+
+.tech-specs__table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tech-specs__row {
+  border-bottom: 1px solid rgba(var(--color-foreground), 0.06);
+}
+
+.tech-specs__row:last-child {
+  border-bottom: none;
+}
+
+.tech-specs__label {
+  padding: 1rem 1.6rem;
+  font-weight: 500;
+  font-size: 1.3rem;
+  color: rgba(var(--color-foreground), 0.7);
+  width: 40%;
+  text-align: left;
+  vertical-align: top;
+  white-space: nowrap;
+}
+
+.tech-specs__value {
+  padding: 1rem 1.6rem;
+  font-size: 1.3rem;
+  color: rgb(var(--color-foreground));
+  font-weight: 400;
+}
+
+.tech-specs__row:nth-child(even) {
+  background: rgba(var(--color-foreground), 0.015);
+}
+
+/* Responsive */
+@media screen and (max-width: 749px) {
+  .tech-specs__label {
+    width: 45%;
+    font-size: 1.2rem;
+    padding: 0.8rem 1.2rem;
+  }
+
+  .tech-specs__value {
+    font-size: 1.2rem;
+    padding: 0.8rem 1.2rem;
+  }
+
+  .tech-specs__group-toggle {
+    padding: 1rem 1.2rem;
+  }
+}
